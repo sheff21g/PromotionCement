@@ -22,6 +22,24 @@ public class CementCalculator {
             BigDecimal initialDiscountPercent,
             BigDecimal discountStepPercent
     ) {
+        if (pricePerKg == null || initialDiscountPercent == null || discountStepPercent == null) {
+            throw new IllegalArgumentException("Параметры акции не могут быть null");
+        }
+        if (pricePerKg.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Цена за кг должна быть положительной. Передано: " + pricePerKg);
+        }
+        if (initialDiscountPercent.compareTo(BigDecimal.ZERO) < 0
+                || initialDiscountPercent.compareTo(HUNDRED) > 0) {
+            throw new IllegalArgumentException(
+                    "Стартовая скидка должна быть от 0 до 100%. Передано: " + initialDiscountPercent
+            );
+        }
+        if (discountStepPercent.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException(
+                    "Шаг уменьшения скидки не может быть отрицательным. Передано: " + discountStepPercent
+            );
+        }
+
         this.pricePerKg = pricePerKg;
         this.initialDiscount = initialDiscountPercent.divide(HUNDRED, 6, RoundingMode.HALF_UP);
         this.discountStep = discountStepPercent.divide(HUNDRED, 6, RoundingMode.HALF_UP);
